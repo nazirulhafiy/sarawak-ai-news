@@ -1,5 +1,53 @@
 [
   {
+    "id": "sarawaktribune-smd-keteq-gan-smart-meter-2026-12-03",
+    "date": "2026-12-03",
+    "source": "Sarawak Tribune",
+    "url": "https://www.sarawaktribune.com/circuit-of-lucrative-prospects/",
+    "title": "Sarawak's homegrown chip targets US$30 billion smart meter market from 2027",
+    "section": "Business",
+    "tags": [
+      "SMD Semiconductor",
+      "keteq.GaN",
+      "smart meter",
+      "HPTN 2026",
+      "Shariman Jamil"
+    ],
+    "summary": "At HPTN 2026 in Kuching, SMD Semiconductor CEO Datuk Shariman Jamil said the company aims for under 0.5 per cent of the US$30 billion smart meter market from 2027 with keteq GaN.",
+    "summary_evidence": [
+      "Sarawak's homegrown chip designer SMD Semiconductor Sdn Bhd is targeting a share of the US$30 billion global smart meter market in 2027 as it moves towards commercialising its locally designed gallium nitride (GaN) power semiconductor chip.",
+      "Its chief executive officer Datuk Shariman Jamil said the state-owned company aims to capture less than 0.5 per cent of the global market through its keteq.GaN technology.",
+      "Shariman said this during his technical talk titled ‘Positioning Sarawak on the Global Map: Semiconductor Growth and keteq.GaN’ in conjunction with National Technical Profession Day (HPTN) 2026 at the Borneo Convention Centre Kuching (BCCK) yesterday."
+    ],
+    "why_it_matters": "A named commercial target for keteq.GaN in the global smart meter market puts a 2027 figure on SMD's push beyond earlier AI data-centre and renewable-power framing.",
+    "confidence": "high",
+    "caveat": "Publication date verified against Sarawak Tribune article:published_time 2026-12-03T09:37:53+08:00. The under-0.5 per cent share and US$30 billion market size are management targets stated by SMD's CEO, not confirmed contracts or revenue. The page also notes AI data centres as one of several application markets."
+  },
+  {
+    "id": "dayakdaily-smd-drops-automotive-ai-focus-2026-12-02",
+    "date": "2026-12-02",
+    "source": "DayakDaily",
+    "url": "https://dayakdaily.com/smd-drops-automotive-chips-over-10-year-qualification-timeline-shifts-focus-to-power-electronics-ai/",
+    "title": "SMD drops automotive chips to focus on power electronics and AI",
+    "section": "Business",
+    "tags": [
+      "SMD Semiconductor",
+      "power electronics",
+      "AI",
+      "HPTN 2026",
+      "Shariman Jamil"
+    ],
+    "summary": "At Hari Profesion Teknikal Negara 2026 in Kuching, SMD Semiconductor CEO Dato Shariman Jamil said the company has ruled out automotive electronics and will focus on power electronics and AI-related computing and data storage.",
+    "summary_evidence": [
+      "SMD Semiconductor Sdn Bhd has ruled out developing automotive electronics due to industry safety and reliability testing that can take up to 10 years, opting instead to focus on power electronics and artificial intelligence (AI)-related technologies that can reach the market more quickly.",
+      "chief executive officer Dato Shariman Jamil said SMD had identified power electronics and AI as two priority areas for its business and talent development strategies.",
+      "Instead, we are focusing on computing and data storage, which are closely linked to AI,"
+    ],
+    "why_it_matters": "SMD's on-record decision to drop automotive chips and prioritise AI-linked computing and data storage clarifies where Sarawak's state-owned chip designer is placing its commercial bets.",
+    "confidence": "high",
+    "caveat": "Publication date verified against DayakDaily article:published_time 2026-12-02T11:05:46+00:00. The article does not name specific AI computing or data-storage products, volumes, customers, or commercial launch dates beyond the strategic focus stated at HPTN 2026."
+  },
+  {
     "id": "sarawakdaily-deepsar-ethnic-translation-2026-11-30",
     "date": "2026-11-30",
     "source": "Sarawak Daily",
