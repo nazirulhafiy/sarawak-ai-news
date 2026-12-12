@@ -1,5 +1,29 @@
 [
   {
+    "id": "borneopost-sibu-ai-agents-workshop-2026-12-11",
+    "date": "2026-12-11",
+    "source": "The Borneo Post",
+    "url": "https://www.theborneopost.com/2026/12/11/sibu-explores-ai-automation-to-drive-business-events-growth/",
+    "title": "Sibu explores AI, automation to drive business events growth",
+    "section": "Business",
+    "tags": [
+      "BESarawak",
+      "SBEC",
+      "agentic AI",
+      "Sibu",
+      "business events"
+    ],
+    "summary": "Business Events Sarawak and the Sibu Business Events Committee held the AI Agents and Automation for Business Events Workshop on December 9 to 10 at Premier Hotel, Sibu, where participants learnt to build AI agents without programming knowledge.",
+    "summary_evidence": [
+      "Business Events Sarawak (BESarawak) in a statement on Friday said it had organised the AI Agents & Automation for Business Events Workshop from December 9 to 10 at Premier Hotel, Sibu in collaboration with the Sibu Business Events Committee (SBEC).",
+      "Through hands-on learning, participants learnt how to develop their own AI agents and automation tools to suit their business needs without requiring programming knowledge.",
+      "It focused on agentic AI, a form of AI that can plan and carry out tasks on behalf of users with varying levels of human supervision."
+    ],
+    "why_it_matters": "After the September BEACON MoC with SAIC, BESarawak and SBEC are putting agentic AI skills into Sibu's event operators with a named two-day workshop.",
+    "confidence": "high",
+    "caveat": "Publication date verified against Borneo Post article:published_time 2026-12-11T07:03:41+00:00 (15:03 Asia/Kuching) and the Dec 11 dateline. Workshop dates, venue, organisers, and agentic-AI focus are from the BESarawak statement as reported; the page does not give attendance numbers or measured post-workshop adoption."
+  },
+  {
     "id": "sarawaktribune-smd-keteq-gan-smart-meter-2026-12-03",
     "date": "2026-12-03",
     "source": "Sarawak Tribune",
