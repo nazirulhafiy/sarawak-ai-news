@@ -1,5 +1,30 @@
 [
   {
+    "id": "sarawaktribune-swinburne-ieee-floodwatch-cropwise-2026-12-14",
+    "date": "2026-12-14",
+    "source": "Sarawak Tribune",
+    "url": "https://www.sarawaktribune.com/swinburne-sarawak-bags-three-international-innovation-awards/",
+    "title": "Swinburne Sarawak bags three awards for FloodWatch and AI CropWise",
+    "section": "Education",
+    "tags": [
+      "Swinburne Sarawak",
+      "IEEE",
+      "FloodWatch",
+      "CropWise",
+      "AI analytics",
+      "IoT"
+    ],
+    "summary": "Two Swinburne Sarawak teams won three awards at the IEEE International Innovation Project Competition 2026 for FloodWatch, a solar-powered flood warning system, and CropWise, an AI-powered farm-to-market platform.",
+    "summary_evidence": [
+      "Two teams from Swinburne University of Technology Sarawak Campus bagged three international awards with a solar-powered flood warning system and an AI-powered farm-to-market platform.",
+      "According to a statement by the university on Monday (Dec 14), the wins were recorded at the IEEE International Innovation Project Competition 2026, hosted in hybrid mode by the University of Technology and Applied Sciences, Ibra, Oman, on Nov 24.",
+      "Another team won third place in the AI-Powered System Optimisation track with CropWise, a platform that uses AI analytics to streamline the supply chain from farmers to market."
+    ],
+    "why_it_matters": "Swinburne Sarawak computing students put a named AI farm-to-market tool and an IoT flood warning system on an international IEEE stage, with CropWise built alongside a Kuching agri partner.",
+    "confidence": "high",
+    "caveat": "Publication date verified against Tribune article:published_time 2026-12-14T16:53:07+08:00. The competition ran on Nov 24; Dec 14 is the university statement date as reported. Place finishes and project descriptions are from that statement; the page does not publish independent scores."
+  },
+  {
     "id": "borneopost-sibu-ai-agents-workshop-2026-12-11",
     "date": "2026-12-11",
     "source": "The Borneo Post",
