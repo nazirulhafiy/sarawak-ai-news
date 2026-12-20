@@ -1,5 +1,29 @@
 [
   {
+    "id": "dayakdaily-swinburne-lun-bawang-ai-elective-2026-12-19",
+    "date": "2026-12-19",
+    "source": "DayakDaily",
+    "url": "https://dayakdaily.com/swinburne-sarawak-offers-ai-powered-elective-to-preserve-lun-bawang-language/",
+    "title": "Swinburne Sarawak offers AI-powered elective to preserve Lun Bawang language",
+    "section": "Education",
+    "tags": [
+      "Swinburne Sarawak",
+      "Lun Bawang",
+      "AI elective",
+      "Baru Bian",
+      "language preservation"
+    ],
+    "summary": "Ba'kelalan assemblyman Baru Bian said the course AI-Powered Lun Bawang Language Preservation and Learning Platform is offered this semester at Swinburne University of Technology Sarawak, and that no students have registered for the course so far.",
+    "summary_evidence": [
+      "Students at Swinburne University of Technology Sarawak will have the opportunity to use artificial intelligence (AI) to help preserve and promote the Lun Bawang language through a new elective course introduced this semester.",
+      "Ba’kelalan assemblyman Baru Bian said the course, titled ‘AI-Powered Lun Bawang Language Preservation and Learning Platform’, is offered through the university’s Faculty of Engineering, Computing, and Science.",
+      "However, sadly, no students have registered for the course so far."
+    ],
+    "why_it_matters": "A named AI elective at Swinburne Sarawak is a campus course for Lun Bawang language work, separate from the November DeepSAR speech-translation card.",
+    "confidence": "medium",
+    "caveat": "Publication date verified against DayakDaily article:published_time 2026-12-19T04:07:54+00:00 (12:07 Asia/Kuching) and the Dec 19 dateline. DayakDaily attributes the remarks to a TVS report of Ba'kelalan assemblyman Baru Bian at the 2nd Borneo Indigenous Languages Conference 2026 in Miri on Dec 18. Swinburne Sarawak news had no matching item on 20 Dec. The page does not name a lecturer, credit hours, or a public launch of the platform."
+  },
+  {
     "id": "borneopost-sibu-ai-agents-workshop-2026-12-11",
     "date": "2026-12-11",
     "source": "The Borneo Post",
