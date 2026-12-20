@@ -200,7 +200,11 @@ context, and whether the source supports the summary.
 Date validation is incremental during normal content work. Local updates select
 the added or edited item IDs, and CI compares date-relevant fields with the
 previous Git revision. Running `audit_dates.py` without a selector remains the
-explicit full-audit option.
+explicit full-audit option. `scripts/audit_dates.py` compares each item's feed
+date with the source page: it prefers article metadata (`article:published_time`,
+JSON-LD `datePublished`, `time datetime`) and article byline or post dates, and
+it ignores site chrome clocks such as header `topbar-date` widgets. Unit
+coverage for that extractor lives in `tests/test_audit_dates.py`.
 
 ## Product Constraints
 

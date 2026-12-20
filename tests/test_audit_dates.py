@@ -23,6 +23,43 @@ class AuditDatesTest(unittest.TestCase):
         '''
         self.assertEqual(extract_published_date(html), "2025-11-12")
 
+    def test_ignores_topbar_date_when_byline_has_article_date(self):
+        html = '''
+        <html><body>
+          <header id="masthead" class="chromenews-header">
+            <div class="date-bar-left">
+              <span class="topbar-date"> December 13, 2026 </span>
+            </div>
+          </header>
+          <header class="entry-header">
+            <h1>URIIS 2026: Singularity Connect and UNIMAS to Test AI Solutions in Sarawak</h1>
+            <div class="entry-meta">
+              <span class="item-metadata posts-author byline">
+                <a href="https://gazette.unimas.my/author/hsarena/"> Sarena Haidir </a>
+              </span>
+              <span class="item-metadata posts-date">
+                <i class="far fa-clock" aria-hidden="true"></i>
+                <a href="https://gazette.unimas.my/2026/09/"> September 25, 2026 </a>
+              </span>
+            </div>
+          </header>
+          <span class="item-metadata posts-date">
+            <a href="https://gazette.unimas.my/2026/12/"> December 10, 2026 </a>
+          </span>
+        </body></html>
+        '''
+        self.assertEqual(extract_published_date(html), "2026-09-25")
+
+    def test_ignores_header_and_footer_chrome_dates_without_metadata(self):
+        html = '''
+        <html><body>
+          <div class="PrimayHeader_dateInfo__iVkzt">Sunday, 13 December 2026</div>
+          <footer class="site-footer"><span class="footer-date">December 13, 2026</span></footer>
+          <span class="entry-date published">20 May 2026</span>
+        </body></html>
+        '''
+        self.assertEqual(extract_published_date(html), "2026-05-20")
+
     def test_extracts_json_ld_date_published(self):
         html = '''
         <script type="application/ld+json">

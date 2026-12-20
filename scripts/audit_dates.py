@@ -67,6 +67,64 @@ def _date_from_human(value: str) -> str | None:
     return None
 
 
+_HUMAN_DATE_RE = re.compile(
+    r"\b(\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d{2}|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+20\d{2})\b",
+    flags=re.IGNORECASE,
+)
+_DATE_ELEMENT_RE = re.compile(
+    r"<(?P<tag>span|div)\b(?P<attrs>[^>]*\bclass\s*=\s*[\"'][^\"']*(?:date|posted-on|published)[^\"']*[\"'][^>]*)>(?P<body>.*?)</(?P=tag)>",
+    flags=re.IGNORECASE | re.DOTALL,
+)
+_ARTICLE_DATE_CLASS_RE = re.compile(
+    r"(?:posts-date|entry-date|posted-on|post-date|meta-date|article-date|published)",
+    flags=re.IGNORECASE,
+)
+_CHROME_DATE_RE = re.compile(
+    r"topbar-date|top-bar|topbar|date-bar|masthead|site-header|site-footer|header-date|footer-date|dateinfo|date-info|header_date",
+    flags=re.IGNORECASE,
+)
+_CLASS_ATTR_RE = re.compile(r"""class\s*=\s*["']([^"']+)["']""", flags=re.IGNORECASE)
+_ID_ATTR_RE = re.compile(r"""id\s*=\s*["']([^"']+)["']""", flags=re.IGNORECASE)
+_CHROME_KEEP_TOKENS = ("entry", "article", "post", "story")
+
+
+def _class_and_id(attrs: str) -> str:
+    parts: list[str] = []
+    class_match = _CLASS_ATTR_RE.search(attrs)
+    if class_match:
+        parts.append(class_match.group(1))
+    id_match = _ID_ATTR_RE.search(attrs)
+    if id_match:
+        parts.append(id_match.group(1))
+    return " ".join(parts)
+
+
+def _is_chrome_date_element(attrs: str) -> bool:
+    """True for site header/footer/top-bar clocks, not article byline dates."""
+    ident = _class_and_id(attrs).lower()
+    if not ident:
+        return False
+    if _CHROME_DATE_RE.search(ident):
+        return True
+    for token in ident.split():
+        compact = token.replace("_", "-")
+        if compact in {"header", "footer", "masthead", "topbar"}:
+            return True
+        if ("header" in compact or "footer" in compact) and not any(
+            keep in compact for keep in _CHROME_KEEP_TOKENS
+        ):
+            return True
+    return False
+
+
+def _human_date_from_markup(value: str) -> str | None:
+    text = _strip_tags(value)
+    human = _HUMAN_DATE_RE.search(text)
+    if not human:
+        return None
+    return _date_from_human(human.group(1))
+
+
 def extract_published_date(html: str) -> str | None:
     """Extract the article's own publication date from metadata/byline signals.
 
@@ -90,23 +148,31 @@ def extract_published_date(html: str) -> str | None:
 
     # Fallback: only use visible dates near known article/byline blocks, not
     # arbitrary page text. This catches WordPress bylines when metadata is absent.
-    byline_patterns = [
+    for candidate in re.findall(
         r"<li[^>]*>\s*(\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d{2})\s*</li>",
-        r"<span[^>]+class=[\"'][^\"']*(?:date|posted-on|published)[^\"']*[\"'][^>]*>(.*?)</span>",
-        r"<div[^>]+class=[\"'][^\"']*(?:date|posted-on|published)[^\"']*[\"'][^>]*>(.*?)</div>",
-    ]
-    for pattern in byline_patterns:
-        for candidate in re.findall(pattern, html, flags=re.IGNORECASE | re.DOTALL):
-            text = _strip_tags(candidate)
-            human = re.search(
-                r"\b(\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d{2}|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+20\d{2})\b",
-                text,
-                flags=re.IGNORECASE,
-            )
-            if human:
-                parsed = _date_from_human(human.group(1))
-                if parsed:
-                    return parsed
+        html,
+        flags=re.IGNORECASE | re.DOTALL,
+    ):
+        parsed = _date_from_human(candidate)
+        if parsed:
+            return parsed
+
+    article_dates: list[str] = []
+    other_dates: list[str] = []
+    for match in _DATE_ELEMENT_RE.finditer(html):
+        attrs = match.group("attrs")
+        if _is_chrome_date_element(attrs):
+            continue
+        body = match.group("body")
+        class_name = _class_and_id(attrs)
+        if _ARTICLE_DATE_CLASS_RE.search(class_name):
+            article_dates.append(body)
+        else:
+            other_dates.append(body)
+    for candidate in article_dates + other_dates:
+        parsed = _human_date_from_markup(candidate)
+        if parsed:
+            return parsed
     return None
 
 
