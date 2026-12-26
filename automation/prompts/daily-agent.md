@@ -36,29 +36,45 @@ thread.
    `data/items.json`. Use an exact allowlisted `source` attribution name
    (never invent or near-miss labels such as `Borneo Post` for
    `The Borneo Post`).
-2. Search the approved public sources. Open each possible original article.
-3. When a Borneo Post article, or any approved outlet's article, cannot be
+2. Open each configured source in `data/sources.json` in the browser first.
+   Do not mark a source inaccessible because a download failed. While the
+   SMA and SAINS homepages are paused, skip those two URLs (see step 5).
+3. If the browser cannot read that configured page, open a working page from
+   the same outlet, such as its homepage, news page, feed, or RSS.
+4. If that outlet is still unreadable, including when it stays on a
+   Cloudflare check, list its recent headlines through Google News for that
+   outlet. Do not click through a Cloudflare human check.
+5. Keep Sarawak Multimedia Authority and SAINS on the approved source list.
+   Until those sites recover, pause fetching the SMA homepage
+   (`https://www.sma.gov.my/`) and the SAINS homepage
+   (`https://www.sains.com.my/`). Other approved outlets can still supply
+   their news. Do not remove either source from `data/sources.json` or
+   `data/allowed-sources.json`.
+6. Open the original public page for every possible candidate. A Google News
+   headline or snippet is not enough to publish.
+7. When a Borneo Post article, or any approved outlet's article, cannot be
    loaded (Cloudflare, timeout, or access error), look for the same story in
    another approved English outlet such as DayakDaily, The Star, TVS, The
    Edge, or New Sarawak Tribune. If the same story is found, screen and
    publish from that outlet under the normal gates, and record the blocked
-   URL as inaccessible with a pointer to the alternate URL. If the same story
-   cannot be found anywhere else and the story looks possibly AI-central from
-   its headline or search snippet, list it in the result contract under
-   **Needs manual check**. Each entry gives the headline, URL, date, snippet,
-   and a one-line reason it might qualify. Nazirul checks these himself. Do
-   not publish a story from snippets alone. Clearly non-AI blocked pages stay
-   inaccessible with no manual-check entry.
-4. Require a visible English headline and a substantive English article body.
+   URL as inaccessible with a pointer to the alternate URL. If the article
+   body is still blocked, or the same story cannot be found anywhere else,
+   and the story looks possibly AI-central from its headline or search
+   snippet, list it in the result contract under **Needs manual check**.
+   Each entry gives the headline, URL, date, snippet, and a one-line reason
+   it might qualify. Nazirul checks these himself. Do not publish a story
+   from snippets alone. Clearly non-AI blocked pages stay inaccessible with
+   no manual-check entry.
+8. Require a visible English headline and a substantive English article body.
    Browser translation and English metadata do not qualify.
-5. Screen each URL against `data/items.json` and the ledger snapshot above.
-6. Reject duplicates, weak matches, unsupported claims, inaccessible pages,
-   non-English pages, and purely promotional pages. Apply the Extra editorial
-   clarifications below when judging central AI relevance.
-7. If zero unscreened candidates qualify, stop. Return status `no_update`.
-   Make no repository edit, commit, or push.
-8. If one or more candidates qualify, produce a JSON manifest that passes
-   `automation/candidate.schema.json`. Do not write final story summaries.
+9. Screen each URL against `data/items.json` and the ledger snapshot above.
+10. Reject duplicates, weak matches, unsupported claims, inaccessible pages,
+    non-English pages, and purely promotional pages. Apply the Extra editorial
+    clarifications below when judging central AI relevance.
+11. If zero unscreened candidates qualify, stop. Return status `no_update`.
+    Make no repository edit, commit, or push.
+12. If one or more candidates qualify, produce a JSON manifest that passes
+    `automation/candidate.schema.json`. Do not write final story summaries.
 
 ### Extra editorial clarifications
 
@@ -78,7 +94,8 @@ These follow the Editorial Gate in `docs/automation.md`:
 Run this stage only after Stage A produced a valid non-empty manifest.
 
 1. Treat Stage A summaries and recommendations as non-authoritative.
-2. Independently reopen and verify every candidate URL.
+2. Independently reopen and verify every candidate URL in the browser first.
+   A failed download is not enough to mark a candidate inaccessible.
 3. Apply the English-language gate and the editorial gate in
    `docs/automation.md` before writing summaries or editing files.
 4. Card `title`: always start from the outlet's own visible headline; never
