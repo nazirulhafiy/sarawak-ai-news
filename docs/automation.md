@@ -107,22 +107,55 @@ Before search, the Cloud Agent must read:
 
 Then it must:
 
-1. Search the listed public source and search pages for recent candidates.
-2. Open the original public page for every possible candidate.
-3. Require a visible English headline and a substantive English article body.
+1. Open each configured source in `data/sources.json` in the browser first.
+   Search those listed public source and search pages for recent candidates.
+   Do not mark a source inaccessible because a download failed. While the
+   SMA and SAINS homepages are paused, skip those two URLs (see Source
+   access).
+2. If the browser cannot read that configured page, open a working page from
+   the same outlet, such as its homepage, news page, feed, or RSS.
+3. If that outlet is still unreadable, including when it stays on a
+   Cloudflare check, list its recent headlines through Google News for that
+   outlet. Do not click through a Cloudflare human check.
+4. Open the original public page for every possible candidate.
+5. Require a visible English headline and a substantive English article body.
    Browser translation and English metadata do not qualify.
-4. Screen each URL and development against `data/items.json` and the ledger
+6. Screen each URL and development against `data/items.json` and the ledger
    snapshot from Maintainer Bot.
-5. Reject duplicates, weak matches, unsupported claims, inaccessible pages,
+7. Reject duplicates, weak matches, unsupported claims, inaccessible pages,
    non-English pages, and purely promotional pages. An event-momentum
    refresher, defined in the Editorial Gate, is not a duplicate.
-6. Produce one JSON manifest that passes `automation/candidate.schema.json`.
-7. Omit final story summaries. The manifest is factual handoff data, not
+8. Produce one JSON manifest that passes `automation/candidate.schema.json`.
+9. Omit final story summaries. The manifest is factual handoff data, not
    publication copy.
 
 The Cloud Agent must not invent a replacement URL for an inaccessible or
 non-English article. It can use a second URL only when Stage A finds and
 verifies that URL as an original English source page.
+
+### Source access
+
+Open each configured source in the browser first. A failed download is not
+enough to mark that source inaccessible.
+
+If the browser cannot read that configured page, open a working page from
+the same outlet, such as its homepage, news page, feed, or RSS.
+
+If that outlet is still unreadable, including when it stays on a Cloudflare
+check, list its recent headlines through Google News for that outlet. Do not
+click through a Cloudflare human check.
+
+A Google News headline or snippet is not enough to publish. If the article
+body is still blocked, use the same story from another approved English
+outlet, or list it under **Needs manual check** when it looks possibly
+AI-central. A story is not published from snippets alone.
+
+Keep Sarawak Multimedia Authority and SAINS on the approved source list.
+Until those sites recover, pause fetching the SMA homepage
+(`https://www.sma.gov.my/`) and the SAINS homepage
+(`https://www.sains.com.my/`). Other approved outlets can still supply their
+news. Do not remove either source from `data/sources.json` or
+`data/allowed-sources.json` because of this pause.
 
 Before that inaccessible outcome is final: when a Borneo Post article, or any
 approved outlet's article, cannot be loaded (Cloudflare, timeout, or access
@@ -181,10 +214,14 @@ Before editing, the Cloud Agent must:
 
 ### English-Language Gate
 
-For every candidate, Stage B must independently open the supplied URL.
-Publication is allowed only when the original visible headline and substantive
-article body are English. Browser translation and English metadata do not
-qualify.
+For every candidate, Stage B must independently open the supplied URL in the
+browser first. A failed download is not enough to mark that candidate
+inaccessible. Publication is allowed only when the original visible headline
+and substantive article body are English. Browser translation and English
+metadata do not qualify. A Google News headline or snippet is not enough to
+publish. If the article body is still blocked, use the same story from
+another approved English outlet, or list it under **Needs manual check** when
+it looks possibly AI-central. Do not publish a story from snippets alone.
 
 The public URL must match the verified English source page. For the card
 `title`, always start from the outlet's own visible headline and follow Card
