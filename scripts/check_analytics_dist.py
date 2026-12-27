@@ -53,7 +53,7 @@ def html_pages(dist: Path) -> list[Path]:
     Legacy category redirect stubs (``policy.html`` and siblings) are noindex
     refresh pages without the shared shell; skip them.
     """
-    pages = sorted(dist.glob("*.html"))
+    pages = sorted(dist.rglob("*.html"))
     if not pages:
         raise SystemExit(f"no HTML pages under {dist}")
     primary: list[Path] = []

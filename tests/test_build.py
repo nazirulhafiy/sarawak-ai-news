@@ -653,6 +653,7 @@ class BuildTest(unittest.TestCase):
         pages = [
             ROOT / "dist" / "index.html",
             ROOT / "dist" / "tracker.html",
+            ROOT / "dist" / "tracker" / "beta.html",
             ROOT / "dist" / "about.html",
             ROOT / "dist" / "404.html",
         ]
@@ -757,6 +758,70 @@ class BuildTest(unittest.TestCase):
         titles = [row["initiative"] for row in initiatives]
         positions = [html.index(title) for title in sorted(titles, key=str.casefold)]
         self.assertEqual(positions, sorted(positions))
+
+    def test_tracker_org_beta_groups_initiatives_without_changing_live_tracker(self):
+        initiatives = json.loads((ROOT / "data" / "initiatives.json").read_text())
+        items = {item["id"]: item for item in self.reviewed_items()}
+        subprocess.run([sys.executable, "scripts/build.py"], cwd=ROOT, text=True, capture_output=True, check=True)
+        live = (ROOT / "dist" / "tracker.html").read_text()
+        html = (ROOT / "dist" / "tracker" / "beta.html").read_text()
+        css = (ROOT / "dist" / "style.css").read_text()
+        self.assertEqual(live.count('class="tv2-card"'), len(initiatives))
+        self.assertNotIn('class="tv2-org"', live)
+        self.assertNotIn("tracker-page-beta", live)
+        self.assertIn('class="tv2-grid"', live)
+        self.assertIn(".tv2-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));", css)
+        self.assertTrue((ROOT / "dist" / "tracker" / "beta.html").is_file())
+        self.assertIn('<meta name="robots" content="noindex,follow" />', html)
+        self.assertIn('<link rel="canonical" href="https://ai.sarawak.news/tracker/beta" />', html)
+        self.assertNotIn("https://ai.sarawak.news/tracker/beta", (ROOT / "dist" / "sitemap.xml").read_text())
+        self.assertIn("tracker-page-beta", html)
+        self.assertIn('class="tv2-grid tv2-org-grid"', html)
+        self.assertIn(".tv2-org-grid", css)
+        self.assertIn('href="/style.css"', html)
+        self.assertIn('src="/app.js"', html)
+        self.assertIn('href="/fonts/Geist-Variable.woff2"', html)
+        self.assertIn('src="/icons/nav-mark-transparent.svg"', html)
+        self.assertIn('href="/tracker.html"', html)
+        self.assertIn('src="/logos/saic.webp"', html)
+        self.assertEqual(html.count('class="tv2-org"'), 8)
+        self.assertEqual(html.count('class="tv2-initiative"'), len(initiatives))
+        self.assertEqual(html.count('class="tv2-card"'), 0)
+        self.assertIn('data-agency="all">All</button>', html)
+        self.assertIn('aria-label="Search initiatives"', html)
+        agencies = []
+        seen = set()
+        for row in initiatives:
+            short = row.get("agency_short") or row["agency"]
+            if short in seen:
+                continue
+            seen.add(short)
+            agencies.append(short)
+        self.assertEqual(
+            agencies,
+            ["SAIC", "SAINS", "PETROS", "SDEC", "Sarawak Government", "MEITD", "MPHLG", "M-FICORD"],
+        )
+        org_positions = [html.index(f'<span class="tv2-agency-name">{build.esc(name)}</span>') for name in agencies]
+        self.assertEqual(org_positions, sorted(org_positions))
+        saic_titles = [
+            row["initiative"]
+            for row in initiatives
+            if (row.get("agency_short") or row["agency"]) == "SAIC"
+        ]
+        saic_sorted = sorted(saic_titles, key=str.casefold)
+        saic_positions = [html.index(title) for title in saic_sorted]
+        self.assertEqual(saic_positions, sorted(saic_positions))
+        for row in initiatives:
+            story = items[row["story_id"]]
+            self.assertIn(row["initiative"], html)
+            self.assertIn(build.esc(story["title"]), html)
+            self.assertIn(story["url"], html)
+            search_text = build.esc(
+                f"{row['initiative']} {row['agency']} {row.get('agency_short') or row['agency']}".lower()
+            )
+            self.assertIn(f'data-text="{search_text}"', html)
+        self.assertIn("row.dataset.text.includes(query)", html)
+        self.assertIn('card.querySelectorAll(".tv2-initiative")', html)
 
     def test_summary_evidence_never_emitted_in_public_feed(self):
         """Internal audit quotes stay out of dist/items.json and PUBLIC_ITEM_FIELDS."""

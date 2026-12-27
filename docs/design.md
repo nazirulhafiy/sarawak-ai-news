@@ -269,6 +269,27 @@ Layout (v2):
    description, then numbered Sources. Each source link is the original outlet
    only (“Source name, news title”); no ai.sarawak.news row in Sources.
 
+### Tracker organisation-card beta
+
+`tracker/beta.html` is a separate review page for grouping the same initiative
+rows under one card per organisation. GitHub Pages serves it at `/tracker/beta`
+(pretty URL for `tracker/beta.html`). `/tracker.html` and `/tracker` stay the
+live tracker. The live page is unchanged.
+
+The beta page reuses the live hero, agency pills, search field, Geist, and
+light/dark chrome. Organisation cards follow the current pill order (SAIC,
+SAINS, PETROS, SDEC, Sarawak Government, MEITD, MPHLG, M-FICORD). Each card
+shows the logo + short-name pill once, then initiatives A–Z. Each initiative
+keeps its status tag, latest-update box, and its own expand control (chevron
+on the title row). Opened initiative order matches the live card: Agency /
+Latest story facts, latest-update box, one-line description, then Sources.
+Desktop layout is a single column so a multi-initiative card is not paired
+with a shorter neighbour. Agency pills still filter by organisation. Search
+still matches initiative, agency, and short name, and hides non-matching
+initiative rows inside a card (and the card when none remain). Asset, font,
+script, logo, and nav hrefs are root-absolute so the nested path loads chrome.
+The page is `noindex,follow` and is not listed in `sitemap.xml`.
+
 The About page uses the same restrained system: the hero opens on
 `About {title}` from `data/site.json` (no eyebrow label), then the `about_lead`
 lede and sections for why Sarawak AI, coverage categories (tags, not separate

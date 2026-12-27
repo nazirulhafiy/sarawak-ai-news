@@ -405,6 +405,34 @@ def tracker_meta_description() -> str:
     )
 
 
+def tracker_beta_document_title(site: dict[str, str]) -> str:
+    return f"Tracker beta | {site['title']}"
+
+
+def tracker_agencies(initiatives: list[dict]) -> list[tuple[str, str]]:
+    agencies: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for row in initiatives:
+        slug_key = row["agency_slug"]
+        if slug_key in seen:
+            continue
+        seen.add(slug_key)
+        agencies.append((slug_key, row["agency_short"]))
+    return agencies
+
+
+def render_tracker_agency_logo(row: dict, *, absolute_assets: bool = False) -> str:
+    logo = row.get("logo")
+    prefix = "/logos/" if absolute_assets else "logos/"
+    if isinstance(logo, str) and logo.strip():
+        return (
+            f'<span class="tv2-agency-logo">'
+            f'<img src="{prefix}{esc(logo)}" alt="" width="56" height="20" decoding="async" />'
+            f"</span>"
+        )
+    return '<span class="tv2-agency-logo is-missing">Logo<br />pending</span>'
+
+
 def render_tracker_card(row: dict) -> str:
     logo = row.get("logo")
     if isinstance(logo, str) and logo.strip():
@@ -534,6 +562,206 @@ def render_tracker_body(
     }})();
   </script>
 </body>"""
+
+
+def render_tracker_org_initiative(row: dict) -> str:
+    date_label = format_tracker_date(row["date"])
+    search_text = esc(f"{row['initiative']} {row['agency']} {row['agency_short']}".lower())
+    return f"""<div class="tv2-initiative" data-text="{search_text}">
+<button class="tv2-btn" type="button" aria-expanded="false">
+<div class="tv2-initiative-top"><h2>{esc(row['initiative'])}</h2><span class="tv2-chev" aria-hidden="true"></span></div>
+<span class="tv2-status">{esc(row['status'])}</span>
+<div class="tv2-facts"><div><span>Agency</span><b>{esc(row['agency'])}</b></div><div><span>Latest story</span><b>{esc(date_label)}</b></div></div>
+<div class="tv2-box"><div class="tv2-box-head"><span>Latest update</span><span>{esc(date_label)}</span></div><p>{esc(row['evidence'])}</p></div>
+</button>
+<div class="tv2-more">
+<p>{esc(row['what'])}</p>
+<div class="tv2-src"><h3>Sources</h3>
+<a href="{esc(row['original_url'])}" target="_blank" rel="noopener noreferrer"><i>1</i>{esc(row['source'])}, {esc(row['story_title'])}<em>↗</em></a>
+</div>
+</div>
+</div>"""
+
+
+def render_tracker_org_card(rows: list[dict]) -> str:
+    head = rows[0]
+    logo_html = render_tracker_agency_logo(head, absolute_assets=True)
+    initiatives = "\n".join(
+        render_tracker_org_initiative(row)
+        for row in sorted(rows, key=lambda row: row["initiative"].casefold())
+    )
+    return f"""<article class="tv2-org" data-agency="{esc(head['agency_slug'])}">
+<div class="tv2-org-head"><span class="tv2-agency" title="{esc(head['agency'])}">{logo_html}<span class="tv2-agency-name">{esc(head['agency_short'])}</span></span></div>
+{initiatives}
+</article>"""
+
+
+def render_tracker_beta_body(
+    initiatives: list[dict],
+    site: dict[str, str] | None = None,
+) -> str:
+    site = load_site() if site is None else site
+    grouped: dict[str, list[dict]] = {}
+    for row in initiatives:
+        grouped.setdefault(row["agency_slug"], []).append(row)
+    agencies = tracker_agencies(initiatives)
+    updated_iso, _, updated_compact = last_updated(
+        [{"date": row["date"]} for row in initiatives]
+    )
+    filters = ['<button class="tv2-filter is-active" type="button" data-agency="all">All</button>']
+    for agency_slug, agency_short in agencies:
+        filters.append(
+            f'<button class="tv2-filter" type="button" data-agency="{esc(agency_slug)}">'
+            f"{esc(agency_short)}</button>"
+        )
+    cards = "\n".join(
+        render_tracker_org_card(grouped[agency_slug]) for agency_slug, _ in agencies
+    )
+    return f"""<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+{render_site_header("tracker", site, absolute_assets=True)}
+
+  <main id="content" class="tracker-page tracker-page-beta">
+    <header class="brief">
+      <h1 id="brief-title">{esc(TRACKER_TITLE)}</h1>
+      <p class="brief-deck">{esc(TRACKER_DECK)}</p>
+      <p class="updated"><span class="updated-label">Last updated</span><time datetime="{esc(updated_iso)}">{esc(updated_compact)}</time></p>
+    </header>
+
+    <section class="tv2-controls" aria-label="Filter initiatives">
+      <div class="tv2-filter-area">
+        <div class="tv2-filters">{"".join(filters)}</div>
+        <button class="tv2-more-btn" type="button" aria-label="Show more agencies">›</button>
+      </div>
+      <label class="tv2-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input type="search" aria-label="Search initiatives" />
+      </label>
+    </section>
+
+    <section class="tv2-grid tv2-org-grid" aria-label="Initiatives by organisation">
+      {cards}
+    </section>
+  </main>
+
+{render_back_to_top()}
+
+{render_site_footer("tracker", site, absolute_assets=True)}
+  <script>
+    (() => {{
+      let agency = "all";
+      let query = "";
+      const cards = [...document.querySelectorAll(".tv2-org")];
+      const run = () => cards.forEach((card) => {{
+        const agencyMatch = agency === "all" || card.dataset.agency === agency;
+        let visible = 0;
+        card.querySelectorAll(".tv2-initiative").forEach((row) => {{
+          const show = agencyMatch && row.dataset.text.includes(query);
+          row.hidden = !show;
+          if (show) visible += 1;
+        }});
+        card.hidden = visible === 0;
+      }});
+      document.querySelectorAll(".tv2-filter").forEach((button) => {{
+        button.addEventListener("click", () => {{
+          agency = button.dataset.agency;
+          document.querySelectorAll(".tv2-filter").forEach((other) => {{
+            other.classList.toggle("is-active", other === button);
+          }});
+          run();
+        }});
+      }});
+      const search = document.querySelector(".tv2-search input");
+      if (search) {{
+        search.addEventListener("input", (event) => {{
+          query = event.target.value.toLowerCase();
+          run();
+        }});
+      }}
+      const more = document.querySelector(".tv2-more-btn");
+      if (more) {{
+        more.addEventListener("click", () => {{
+          more.previousElementSibling.scrollBy({{ left: 200, behavior: "smooth" }});
+        }});
+      }}
+      cards.forEach((card) => {{
+        card.querySelectorAll(".tv2-initiative").forEach((row) => {{
+          const button = row.querySelector(".tv2-btn");
+          button.addEventListener("click", () => {{
+            const open = row.classList.toggle("is-open");
+            button.setAttribute("aria-expanded", open ? "true" : "false");
+          }});
+        }});
+      }});
+    }})();
+  </script>
+</body>"""
+
+
+def render_tracker_beta(
+    initiatives: list[dict],
+    site: dict[str, str] | None = None,
+) -> str:
+    site = load_site() if site is None else site
+    tracker_url = f"{SITE_URL}tracker/beta"
+    page_title = tracker_beta_document_title(site)
+    description = tracker_meta_description()
+    structured_data = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": f"{tracker_url}#tracker-beta",
+            "url": tracker_url,
+            "name": page_title,
+            "description": description,
+            "isPartOf": {"@id": f"{SITE_URL}#website"},
+            "inLanguage": "en",
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="{esc(description)}" />
+  <meta name="google-site-verification" content="5Ro7_ZjEKgT00hwHzOx0paD1Cme1tLYEGdttr_CwHvo" />
+  <meta name="robots" content="noindex,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{esc(page_title)}" />
+  <meta property="og:description" content="{esc(description)}" />
+  <meta property="og:url" content="{esc(tracker_url)}" />
+  <meta property="og:site_name" content="{esc(site["title"])}" />
+  <meta property="og:image" content="{esc(social_card_url())}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(page_title)}" />
+  <meta name="twitter:description" content="{esc(description)}" />
+  <meta name="twitter:image" content="{esc(social_card_url())}" />
+  <link rel="canonical" href="{esc(tracker_url)}" />
+  <title>{esc(page_title)}</title>
+  <script type="application/ld+json">{structured_data}</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try {{
+      const storedTheme = localStorage.getItem("sarawak-theme");
+      if (storedTheme === "dark" || (storedTheme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {{
+        document.documentElement.dataset.theme = "dark";
+      }}
+    }} catch (error) {{}}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/app.js" defer></script>
+  {render_analytics_loader()}
+</head>
+{render_tracker_beta_body(initiatives, site)}
+</html>
+"""
 
 
 def render_tracker(
@@ -1034,10 +1262,17 @@ def build() -> None:
     alternative_dir = DIST / "alternative"
     if alternative_dir.exists():
         shutil.rmtree(alternative_dir)
+    tracker_dir = DIST / "tracker"
+    if tracker_dir.exists():
+        shutil.rmtree(tracker_dir)
     (DIST / "index.html").write_text(render_index(items, site), encoding="utf-8")
     (DIST / "about.html").write_text(render_about(site), encoding="utf-8")
     (DIST / "tracker.html").write_text(
         render_tracker(initiatives, site), encoding="utf-8"
+    )
+    tracker_dir.mkdir(exist_ok=True)
+    (tracker_dir / "beta.html").write_text(
+        render_tracker_beta(initiatives, site), encoding="utf-8"
     )
     (DIST / "404.html").write_text(render_not_found(site), encoding="utf-8")
     for section in SECTION_FILTERS:
