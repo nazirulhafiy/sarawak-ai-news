@@ -1675,3 +1675,57 @@ html[data-theme="dark"] .tv2-filter.is-active {
     grid-template-columns: 1fr;
   }
 }
+
+/* Tracker beta: one organisation card per agency. Live tracker.html is unchanged. */
+.tv2-org-grid {
+  grid-template-columns: 1fr;
+}
+.tv2-org {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+.tv2-org[hidden],
+.tv2-initiative[hidden] {
+  display: none;
+}
+.tv2-org-head {
+  padding: 22px 18px 6px;
+}
+.tv2-initiative + .tv2-initiative {
+  border-top: 1px solid var(--line);
+}
+.tv2-org h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.tv2-initiative-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.tv2-initiative-top h2 {
+  flex: 1;
+  min-width: 0;
+}
+.tv2-initiative-top .tv2-chev {
+  margin-top: -4px;
+}
+.tv2-initiative.is-open .tv2-chev:after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.tv2-initiative .tv2-btn .tv2-facts {
+  display: none;
+}
+.tv2-initiative.is-open .tv2-btn .tv2-facts {
+  display: grid;
+}
+.tv2-initiative.is-open .tv2-more {
+  display: grid;
+  gap: 12px;
+}

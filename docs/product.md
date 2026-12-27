@@ -52,6 +52,8 @@ The Tracker page (`tracker.html`) lists initiatives from
 initiative points at a reviewed `story_id` so the latest
 story date and source links come from `data/items.json`. Validation fails when
 a `story_id` is missing or status is not `Planning`, `Ongoing`, or `Completed`.
+A separate organisation-card beta lives at `/tracker/beta` (`tracker/beta.html`)
+for review; it uses the same data and does not replace the live Tracker.
 
 The About page explains why Sarawak AI matters, the seven coverage categories,
 how stories are picked and checked, and contact via contact@sarawak.news
