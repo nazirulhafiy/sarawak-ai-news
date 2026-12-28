@@ -822,6 +822,35 @@ class BuildTest(unittest.TestCase):
             self.assertIn(f'data-text="{search_text}"', html)
         self.assertIn("row.dataset.text.includes(query)", html)
         self.assertIn('card.querySelectorAll(".tv2-initiative")', html)
+        self.assertIn("card.dataset.agency === agency", html)
+        self.assertNotIn("tv2-facts", html)
+        self.assertNotIn(".tv2-initiative.is-open .tv2-btn .tv2-facts", css)
+        self.assertEqual(live.count('class="tv2-facts"'), len(initiatives))
+        for row in initiatives:
+            story = items[row["story_id"]]
+            update = build.tracker_beta_update(row["evidence"], story["date"])
+            self.assertIn(f"<p>{build.esc(update)}</p>", html)
+            self.assertIn(f"<p>{build.esc(row['evidence'])}</p>", live)
+            if update != row["evidence"]:
+                self.assertNotIn(f"<p>{build.esc(row['evidence'])}</p>", html)
+
+    def test_tracker_beta_update_drops_repeated_story_date(self):
+        cases = {
+            "21 Oct story: the Blueprint is still being developed.": (
+                "The Blueprint is still being developed."
+            ),
+            "21 October 2026: no final text yet.": "No final text yet.",
+            "21 Oct story reports intended access by 2027.": (
+                "Story reports intended access by 2027."
+            ),
+            "MoU signed 21 Oct; no budget stated.": "MoU signed 21 Oct; no budget stated.",
+            "20 Oct story: an earlier report.": "20 Oct story: an earlier report.",
+            "21 Oct 2025 story: last year's report.": "21 Oct 2025 story: last year's report.",
+            "21 Oct is the launch date.": "21 Oct is the launch date.",
+            "21 Oct story:": "21 Oct story:",
+        }
+        for evidence, expected in cases.items():
+            self.assertEqual(build.tracker_beta_update(evidence, "2026-10-21"), expected)
 
     def test_summary_evidence_never_emitted_in_public_feed(self):
         """Internal audit quotes stay out of dist/items.json and PUBLIC_ITEM_FIELDS."""

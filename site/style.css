@@ -1719,12 +1719,6 @@ html[data-theme="dark"] .tv2-filter.is-active {
 .tv2-initiative.is-open .tv2-chev:after {
   transform: translateY(2px) rotate(-135deg);
 }
-.tv2-initiative .tv2-btn .tv2-facts {
-  display: none;
-}
-.tv2-initiative.is-open .tv2-btn .tv2-facts {
-  display: grid;
-}
 .tv2-initiative.is-open .tv2-more {
   display: grid;
   gap: 12px;

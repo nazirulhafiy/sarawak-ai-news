@@ -281,8 +281,13 @@ light/dark chrome. Organisation cards follow the current pill order (SAIC,
 SAINS, PETROS, SDEC, Sarawak Government, MEITD, MPHLG, M-FICORD). Each card
 shows the logo + short-name pill once, then initiatives A–Z. Each initiative
 keeps its status tag, latest-update box, and its own expand control (chevron
-on the title row). Opened initiative order matches the live card: Agency /
-Latest story facts, latest-update box, one-line description, then Sources.
+on the title row). Opened initiative order is the latest-update box, the
+one-line description, then Sources. The beta page omits the Agency / Latest
+story facts row (`.tv2-facts`), which stays on the live card. When `evidence`
+opens by repeating the story date already in the latest-update header
+(`21 Oct story: …` or `21 Oct story reports …`), the beta renderer drops that
+date and capitalises the remaining text. Other dates, such as a signing date
+inside the sentence, stay as written.
 Desktop layout is a single column so a multi-initiative card is not paired
 with a shorter neighbour. Agency pills still filter by organisation. Search
 still matches initiative, agency, and short name, and hides non-matching
