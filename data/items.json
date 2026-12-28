@@ -1,5 +1,29 @@
 [
   {
+    "id": "malaymail-len-talif-digital-ministry-2026-12-27",
+    "date": "2026-12-27",
+    "source": "Malay Mail",
+    "url": "https://www.malaymail.com/news/malaysia/2026/12/27/full-list-abang-johari-takes-energy-uggah-gets-finance-and-len-talif-heads-digital-in-new-sarawak-cabinet/248620",
+    "title": "Minister Len Talif heads digital in new Sarawak Cabinet",
+    "section": "Policy",
+    "tags": [
+      "Len Talif Salleh",
+      "Ministry of Digital and Communication",
+      "artificial intelligence",
+      "digital economy",
+      "cyber security"
+    ],
+    "summary": "Datuk Len Talif Salleh is listed as minister of the Ministry of Digital and Communication, whose digital responsibilities include the digital economy, artificial intelligence and cyber security.",
+    "summary_evidence": [
+      "The full list of Sarawak Cabinet members and their portfolios as announced by Datuk Patinggi Tan seri Abang Johari Tun Openg at a special press conference at Satria Pertiwi Complex in Kuching today.",
+      "Datuk Len Talif Salleh",
+      "Digital: Digital economy, artificial intelligence, cyber security, digital technology development, data governance and ICT regulation and coordination"
+    ],
+    "why_it_matters": "The new Sarawak Cabinet list puts artificial intelligence among the digital duties of the Ministry of Digital and Communication, with Datuk Len Talif Salleh named for that portfolio.",
+    "confidence": "medium",
+    "caveat": "Publication date verified against Malay Mail article:published_time 2026-12-27T12:22:00+08:00 and the First Published line Sunday, 27 Dec 2026 12:22 PM MYT. The article is the full Cabinet list. Artificial intelligence is listed as one of the ministry's digital duties. The page names no AI system. Deputies listed for the ministry are Datuk Snowdan Lawan (Digital) and Datuk Abdullah Saidol (Communication)."
+  },
+  {
     "id": "sarawaktribune-lun-bawang-ai-elective-2027-2026-12-24",
     "date": "2026-12-24",
     "source": "Sarawak Tribune",
