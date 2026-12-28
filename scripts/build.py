@@ -564,15 +564,49 @@ def render_tracker_body(
 </body>"""
 
 
+TRACKER_UPDATE_PREFIX = re.compile(
+    r"^(?P<day>\d{1,2})\s+(?P<month>[A-Za-z]{3,9})\.?(?:\s+(?P<year>\d{4}))?"
+    r"(?:\s+(?P<noun>story|report|article|update))?"
+    r"(?:(?P<sep>\s*:\s*|\s+[—–-]\s*)|(?P<space>\s+))",
+    re.IGNORECASE,
+)
+
+
+def tracker_beta_update(evidence: str, story_date: str) -> str:
+    """Drop a leading repeat of the story date shown in the Latest update header."""
+    match = TRACKER_UPDATE_PREFIX.match(evidence)
+    if not match:
+        return evidence
+    date = datetime.strptime(story_date, "%Y-%m-%d")
+    month = match["month"].casefold()
+    full_month = date.strftime("%B").casefold()
+    months = {full_month, full_month[:3]}
+    if full_month == "september":
+        months.add("sept")
+    if int(match["day"]) != date.day or month not in months:
+        return evidence
+    if match["year"] and int(match["year"]) != date.year:
+        return evidence
+    rest = evidence[match.end():].strip()
+    if not rest:
+        return evidence
+    if match["space"]:
+        # Without a separator, only a "<date> story <verb>" subject is a repeat.
+        if not match["noun"]:
+            return evidence
+        rest = f"{match['noun']} {rest}"
+    return rest[0].upper() + rest[1:]
+
+
 def render_tracker_org_initiative(row: dict) -> str:
     date_label = format_tracker_date(row["date"])
+    update = tracker_beta_update(row["evidence"], row["date"])
     search_text = esc(f"{row['initiative']} {row['agency']} {row['agency_short']}".lower())
     return f"""<div class="tv2-initiative" data-text="{search_text}">
 <button class="tv2-btn" type="button" aria-expanded="false">
 <div class="tv2-initiative-top"><h2>{esc(row['initiative'])}</h2><span class="tv2-chev" aria-hidden="true"></span></div>
 <span class="tv2-status">{esc(row['status'])}</span>
-<div class="tv2-facts"><div><span>Agency</span><b>{esc(row['agency'])}</b></div><div><span>Latest story</span><b>{esc(date_label)}</b></div></div>
-<div class="tv2-box"><div class="tv2-box-head"><span>Latest update</span><span>{esc(date_label)}</span></div><p>{esc(row['evidence'])}</p></div>
+<div class="tv2-box"><div class="tv2-box-head"><span>Latest update</span><span>{esc(date_label)}</span></div><p>{esc(update)}</p></div>
 </button>
 <div class="tv2-more">
 <p>{esc(row['what'])}</p>
