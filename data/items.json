@@ -1,5 +1,186 @@
 [
   {
+    "id": "ukas-softbank-sama-jaya-christmas-2026-12-24",
+    "date": "2026-12-24",
+    "source": "UKAS",
+    "url": "https://ukas.sarawak.gov.my/web/subpage/news_view/56077",
+    "title": "Large-scale investments propel Sarawak toward becoming ASEAN high-tech hub",
+    "section": "Infrastructure",
+    "tags": [
+      "SoftBank",
+      "Grab",
+      "PETROS",
+      "Sama Jaya",
+      "US$1 billion",
+      "AI infrastructure"
+    ],
+    "summary": "Premier Abang Johari said the SoftBank, Grab and PETROS framework involves a US$1 billion investment to develop a facility in Sama Jaya.",
+    "summary_evidence": [
+      "The signing of the Framework Agreement between SoftBank Group, Grab and PETROS, in turn, paves the way for exploring the potential development of AI and digital infrastructure in Sarawak, involving a US$1 billion investment to develop a facility in Sama Jaya."
+    ],
+    "why_it_matters": "The 24 Dec official message names Sama Jaya for the US$1 billion SoftBank, Grab and PETROS facility, while November statements had tied AI infrastructure to Tanjung Embang.",
+    "confidence": "high",
+    "caveat": "Publication date verified against the UKAS page date 24 December 2026. The English UKAS text says the Framework Agreement involves a US$1 billion investment to develop a facility in Sama Jaya. It does not mention Tanjung Embang, a construction start, or definitive investment terms. The Star's 24 Dec report of the same message says Samajaya and describes a joint development agreement."
+  },
+  {
+    "id": "sarawaktribune-softbank-ai-campus-tanjung-embang-2026-11-21",
+    "date": "2026-11-21",
+    "source": "Sarawak Tribune",
+    "url": "https://www.sarawaktribune.com/softbank-ai-campus-to-create-demand-for-science-specialists/",
+    "title": "SoftBank AI campus to create demand for science specialists",
+    "section": "Infrastructure",
+    "tags": [
+      "SoftBank",
+      "Tanjung Embang",
+      "AI campus",
+      "US$1 billion",
+      "Abang Johari"
+    ],
+    "summary": "Premier Abang Johari said SoftBank Group's proposed AI campus at Tanjung Embang would need scientists and specialists, with an initial US$1 billion investment discussed.",
+    "summary_evidence": [
+      "Japanese technology giant SoftBank Group's proposed artificial intelligence (AI) campus at Tanjung Embang is expected to create demand for scientists and highly specialised professionals.",
+      "Abang Johari said an initial investment of US$1 billion, equivalent to about RM4 billion, was discussed, with the potential investment eventually reaching US$50 billion."
+    ],
+    "why_it_matters": "The 20 Nov remarks, published 21 Nov, name SoftBank's proposed campus at Tanjung Embang and an initial US$1 billion, without a construction start.",
+    "confidence": "high",
+    "caveat": "Publication date verified against the Sarawak Tribune byline 21/11/2026 9:40 am. The page reports remarks at the Sejingkat Bridge inauguration on the night of 20 Nov. It does not report a construction start. Company statements put Sarawak seed capital at US$1 billion. A 24 Dec official message places a US$1 billion SoftBank, Grab and PETROS facility in Sama Jaya."
+  },
+  {
+    "id": "sarawaktribune-quantum-safe-innovation-centre-2026-10-23",
+    "date": "2026-10-23",
+    "source": "Sarawak Tribune",
+    "url": "https://www.sarawaktribune.com/sarawak-steps-up-defences-against-quantum-cyber-threats/",
+    "title": "Sarawak steps up defences against quantum cyber threats",
+    "section": "Infrastructure",
+    "tags": [
+      "SAIC",
+      "Quantum Safe Innovation Centre",
+      "Patrick Then",
+      "quantum",
+      "IBM"
+    ],
+    "summary": "SAIC chief executive Prof Dr Patrick Then said the Quantum Safe Innovation Centre had been established to assess Sarawak digital infrastructure against quantum-related security risks.",
+    "summary_evidence": [
+      "Sarawak Artificial Intelligence Centre (SAIC) chief executive officer Prof Dr Patrick Then said the Quantum Safe Innovation Centre had been established to evaluate the resilience of the state's digital infrastructure against emerging quantum-related security risks."
+    ],
+    "why_it_matters": "The 23 Oct report records SAIC's chief executive saying the centre had been established, while IBM's 6 Oct release still used planning language.",
+    "confidence": "high",
+    "caveat": "Publication date verified against the Sarawak Tribune byline 23/10/2026 9:22 am. Then spoke on 22 Oct. The page does not state a budget or dedicated site. IBM ASEAN on 6 Oct 2026 said SAIC and IBM Malaysia are planning to establish the Sarawak Quantum Safe Centre. On 21 Oct The Borneo Post quoted Then saying the Quantum Safe Centre was launched at IDECS 2026."
+  },
+  {
+    "id": "borneopost-sains-8nabler-voice-ai-trials-2026-10-18",
+    "date": "2026-10-18",
+    "source": "The Borneo Post",
+    "url": "https://www.theborneopost.com/2026/10/18/sains-8nabler-to-run-more-voice-ai-trials-before-deal/",
+    "title": "SAINS, 8nabler to run more voice AI trials before deal",
+    "section": "Public Services",
+    "tags": [
+      "SAINS",
+      "8nabler",
+      "Panacea",
+      "voice AI",
+      "ICT helpdesk"
+    ],
+    "summary": "SAINS and 8nabler said they will run more voice AI proofs of concept before a commercial deal, after a two-month helpdesk pilot that took 4,056 calls.",
+    "summary_evidence": [
+      "Sarawak Information Systems Sdn Bhd (SAINS) and voice artificial intelligence (AI) company 8nabler will run more proofs of concept (POCs) of increasing complexity before deciding on a formal commercial engagement.",
+      "This followed a two-month POC where 8nabler's system took 4,056 inbound calls to a civil service ICT helpdesk, including after hours, on weekends and on public holidays."
+    ],
+    "why_it_matters": "The 18 Oct interview adds further trials before any commercial deal, and says 1,225 of the 4,056 pilot calls were genuine civil-servant ICT incidents.",
+    "confidence": "high",
+    "caveat": "Publication date verified against The Borneo Post byline October 18, 2026, Sunday at 11:54 AM, from a page scrape after the site returned HTTP 403 to ordinary fetches. Foong said 1,225 calls were genuine civil-servant ICT incidents and did not disclose resolution rates. The pilot served a civil-service ICT helpdesk, not the public. No commercial agreement, agency rollout, or public deployment date was given."
+  },
+  {
+    "id": "witsa-kuching-global-ai-summit-2027-2026-10-15",
+    "date": "2026-10-15",
+    "source": "WITSA",
+    "url": "https://www.witsa.org/event/witsa-names-rio-de-janeiro-and-sarawak-as-hosts-of-two-global-ai-summits-in-2027-bringing-the-worlds-ai-agenda-to-two-continents-in-a-single-year",
+    "title": "WITSA names Rio de Janeiro and Sarawak as hosts of two Global AI Summits in 2027",
+    "section": "Business",
+    "tags": [
+      "WITSA",
+      "Global AI Summit",
+      "Kuching",
+      "IDECS 2027",
+      "SDEC"
+    ],
+    "summary": "WITSA named Kuching, Sarawak, as host of the second 2027 Global AI Summit in October 2027, held in conjunction with IDECS 2027.",
+    "summary_evidence": [
+      "the second in Kuching, Sarawak, Malaysia, in October 2027, held in conjunction with IDECS 2027."
+    ],
+    "why_it_matters": "WITSA's 15 Oct announcement names Kuching as host of a full 2027 Global AI Summit, with the Global AI Awards, the second World Cup and the second Global AI Index.",
+    "confidence": "high",
+    "caveat": "Publication date taken from the WITSA page date Oct 15 '26. The page says the Sarawak edition will host the WITSA Global AI Awards, the second WITSA World Cup and the second WITSA Global AI Index. It says registration details will be published later. UKAS on 5 Oct 2026 had already reported that Sarawak would host the summit."
+  },
+  {
+    "id": "sarawaktribune-open-data-governance-framework-2026-10-21",
+    "date": "2026-10-21",
+    "source": "Sarawak Tribune",
+    "url": "https://www.sarawaktribune.com/deputy-ss-public-needs-to-guide-open-data-sharing/",
+    "title": "Deputy SS: Public needs to guide open data sharing",
+    "section": "Policy",
+    "tags": [
+      "Sarawak Data Governance Framework",
+      "open data",
+      "Hii Chang Kee",
+      "Open Data Portal"
+    ],
+    "summary": "Deputy State Secretary Datuk Hii Chang Kee said public open-data access must follow Sarawak Data Governance Framework safeguards, and the Sarawak Open Data Portal is already online.",
+    "summary_evidence": [
+      "he stressed that public access must be balanced with safeguards under the Sarawak Data Governance Framework",
+      "Hii clarified that the Sarawak Open Data Portal was already online"
+    ],
+    "why_it_matters": "The 21 Oct remarks are later public follow-through on the launched framework: open-data access is tied to its safeguards, and the portal is already online.",
+    "confidence": "high",
+    "caveat": "Publication date verified against the Sarawak Tribune byline 21/10/2026 1:05 pm. Hii said there is no timeline and the portal work is a continuous journey. SMA's 20 Nov 2026 data-centre guideline lists Sarawak Data Governance Framework version 1.0 among governance that may apply. Official SCSDU pages dated 19 and 24 Nov 2026 were not opened for this update."
+  },
+  {
+    "id": "dna-sains-sovereign-ai-compute-2026-09-17",
+    "date": "2026-09-17",
+    "source": "Digital News Asia",
+    "url": "https://www.digitalnewsasia.com/digital-economy/computerising-government-sovereign-ai-sains-evolving-role-sarawaks-digital-ambitions",
+    "title": "From computerising government to sovereign AI: SAINS' evolving role in Sarawak's digital ambitions",
+    "section": "Infrastructure",
+    "tags": [
+      "SAINS",
+      "sovereign AI",
+      "Busiai Seman",
+      "AI compute",
+      "data residency"
+    ],
+    "summary": "SAINS CEO Busiai Seman said investment in current AI compute infrastructure was in the double digit millions and is expected to rise as capacity expands.",
+    "summary_evidence": [
+      "Declining to share how much SAINS has invested in its current AI compute infrastructure, Busiai did say it was in the double digit millions, and expects this to rise as capacity expands."
+    ],
+    "why_it_matters": "The 17 Sep interview adds a double-digit-million scale for SAINS sovereign AI compute, without a precise figure, hardware capacity or production use cases.",
+    "confidence": "high",
+    "caveat": "Publication date verified against the Digital News Asia byline September 17, 2026. Busiai declined a precise investment figure. The article describes locally built AI software infrastructure and says SAINS must keep government data in Sarawak. Production use cases and hardware capacity were not disclosed."
+  },
+  {
+    "id": "infinitix-sains-sovereign-ai-token-factory-2026-07-09",
+    "date": "2026-07-09",
+    "source": "Infinitix",
+    "url": "https://www.infinitix.ai/en/news-detail/sains-sovereignai-tokenfactory/",
+    "title": "INFINITIX signs MoU with Malaysia's SAINS to advance sovereign AI infrastructure",
+    "section": "Infrastructure",
+    "tags": [
+      "Infinitix",
+      "SAINS",
+      "AI-Stack",
+      "ixCSP",
+      "Token Factory",
+      "sovereign AI"
+    ],
+    "summary": "INFINITIX signed an MoU with SAINS and said it would provide AI-Stack and ixCSP to advance sovereign AI infrastructure and a Token Factory model.",
+    "summary_evidence": [
+      "Under the MOU, INFINITIX will provide its AI-Stack heterogeneous computing management platform and ixCSP AI cloud platform, helping governments and enterprises build secure, scalable AI infrastructure, optimize GPU utilization, and commercialize computing resources.",
+      "Together, these platforms will transform AI infrastructure into a Token Factory"
+    ],
+    "why_it_matters": "The day after the SAINS-Infinitix MoU, Infinitix named the platforms and a Token Factory model. Investment, site and timetable were still unannounced.",
+    "confidence": "high",
+    "caveat": "Publication date taken from the Infinitix page date 2026.07.09. The release names AI-Stack, ixCSP and a Token Factory model for private GPU cloud and AI cloud services. It does not give an investment figure, site or timetable. EE Times Asia restated the same release on 15 Jul 2026."
+  },
+  {
     "id": "malaymail-len-talif-digital-ministry-2026-12-27",
     "date": "2026-12-27",
     "source": "Malay Mail",

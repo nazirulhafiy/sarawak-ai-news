@@ -15,8 +15,8 @@
     "initiative": "Sarawak AI Grid",
     "what": "Plan to spread AI computing from Sarawak data centres to everyone over the internet.",
     "status": "Planning",
-    "evidence": "21 Oct story reports intended AI Grid access, with no live rollout date.",
-    "story_id": "borneopost-saic-ceo-ai-blueprint-economy-2026-10-21",
+    "evidence": "7 Nov interview: AI grid campus at Tanjung Embang to start in January after the state budget is passed; Petros named developer; the AI grid itself in five to seven years. No live statewide rollout date.",
+    "story_id": "theedge-ai-grid-campus-january-start-2026-11-07",
     "logo": "saic.webp"
   },
   {
@@ -25,8 +25,8 @@
     "initiative": "Sarawak Quantum Safe Centre (with IBM Malaysia)",
     "what": "Centre to help prepare systems for future quantum-computing security risks.",
     "status": "Planning",
-    "evidence": "SAIC and IBM 'plan to establish' it; no launch date, budget or site stated.",
-    "story_id": "edge-saic-ibm-quantum-safe-centre-2026-10-06",
+    "evidence": "23 Oct: SAIC CEO said the Quantum Safe Innovation Centre had been established. 21 Oct: he said it was launched at IDECS 2026 with IBM. IBM's 6 Oct release still says the parties plan to establish the centre. No budget or site stated.",
+    "story_id": "sarawaktribune-quantum-safe-innovation-centre-2026-10-23",
     "logo": "saic.webp"
   },
   {
@@ -65,8 +65,8 @@
     "initiative": "Panacea voice AI for civil-servant ICT support (with 8nabler)",
     "what": "Voice AI helpdesk for government staff IT support.",
     "status": "Ongoing",
-    "evidence": "MoU signed; story reports call volumes from a pilot window, wider rollout not confirmed.",
-    "story_id": "tribune-sains-8nabler-voice-ai-2026-09-11",
+    "evidence": "18 Oct: further proofs of concept before any commercial deal. Two-month pilot took 4,056 helpdesk calls, of which 1,225 were genuine civil-servant ICT incidents. Resolution rates not disclosed. No commercial agreement or public deployment date.",
+    "story_id": "borneopost-sains-8nabler-voice-ai-trials-2026-10-18",
     "logo": "sains.jpg"
   },
   {
@@ -75,8 +75,8 @@
     "initiative": "Sovereign AI infrastructure MoU (with Infinitix, Taiwan)",
     "what": "Collaboration on local AI infrastructure, knowledge transfer and services.",
     "status": "Planning",
-    "evidence": "MoU framework only; scope, investment and milestones not announced.",
-    "story_id": "borneopost-sains-infinitix-sovereign-ai-2026-07-08",
+    "evidence": "9 Jul: Infinitix said it would provide AI-Stack and ixCSP and described a Token Factory model. No investment figure, site or timetable given.",
+    "story_id": "infinitix-sains-sovereign-ai-token-factory-2026-07-09",
     "logo": "sains.jpg"
   },
   {
@@ -95,8 +95,8 @@
     "initiative": "AI and digital infrastructure platform (with SoftBank and Grab)",
     "what": "Phased roadmap for AI compute, robotics and local workforce in Sarawak.",
     "status": "Planning",
-    "evidence": "Framework agreement signed 8 Oct; parties still to assess roadmap and scope; no site or value.",
-    "story_id": "dayakdaily-softbank-grab-petros-ai-2026-10-08",
+    "evidence": "9 Nov joint development agreement; Sarawak seed capital US$1 billion. 10 Nov Premier said the main AI processing plant would be in Tanjung Embang. 24 Dec official message said the US$1 billion facility is in Sama Jaya. Both locations are on the public record; neither is settled. Definitive terms and a construction start were not announced.",
+    "story_id": "ukas-softbank-sama-jaya-christmas-2026-12-24",
     "logo": "petros.png"
   },
   {
@@ -105,8 +105,8 @@
     "initiative": "Host WITSA Global AI Summit 2027 in Kuching",
     "what": "Kuching to host the global AI summit alongside IDECS 2027.",
     "status": "Planning",
-    "evidence": "Story says hosting the 2027 summit is planned.",
-    "story_id": "tribune-sdec-witsa-ai-awards-2026-09-04",
+    "evidence": "15 Oct: WITSA named Kuching host of the second 2027 Global AI Summit, in October 2027 with IDECS 2027, including the Global AI Awards, second World Cup and second Global AI Index. Registration details were still to be published.",
+    "story_id": "witsa-kuching-global-ai-summit-2027-2026-10-15",
     "logo": "sdec.jpg"
   },
   {
@@ -115,8 +115,8 @@
     "initiative": "Kuching AI Data Campus, Tanjung Embang",
     "what": "Physical base (power, water, AI computing) for the AI Grid.",
     "status": "Planning",
-    "evidence": "Announced at IDECS 2026; no site size, budget, builder or construction start stated.",
-    "story_id": "thestar-kuching-ai-data-campus-2026-10-06",
+    "evidence": "21 Nov report of 20 Nov remarks: SoftBank's proposed AI campus at Tanjung Embang, initial US$1 billion. 7 Nov: January start after the budget, Petros developer, area more than 2,000 hectares. 12 Nov remarks used more than RM7 billion, matching the wider US$1.85 billion Malaysia figure. 24 Dec official message places the US$1 billion facility in Sama Jaya. Construction start not reported; location not settled.",
+    "story_id": "sarawaktribune-softbank-ai-campus-tanjung-embang-2026-11-21",
     "logo": "sarawak-government.svg"
   },
   {
@@ -125,8 +125,8 @@
     "initiative": "Sovereign AI platform",
     "what": "Locally hosted AI computing for state agencies.",
     "status": "Completed",
-    "evidence": "Story says the platform has launched (Aug 2026); operator and use cases not disclosed.",
-    "story_id": "borneopost-sovereign-ai-platform-2026-08-17",
+    "evidence": "17 Sep: SAINS CEO said sovereign AI compute investment was in the double digit millions and expected to rise as capacity expands. Production use cases and hardware capacity still not disclosed.",
+    "story_id": "dna-sains-sovereign-ai-compute-2026-09-17",
     "logo": "sarawak-government.svg"
   },
   {
@@ -135,8 +135,8 @@
     "initiative": "Sarawak Data Governance Framework",
     "what": "Shared rules for secure, reliable government data, a base for responsible AI.",
     "status": "Completed",
-    "evidence": "Story says the framework has launched; agency follow-through not yet reported.",
-    "story_id": "borneopost-data-governance-ai-2026-07-08",
+    "evidence": "21 Oct: Deputy State Secretary said public open-data access must follow Data Governance Framework safeguards; the Open Data Portal is already online, with no fixed completion timeline. SMA's 20 Nov guideline lists Sarawak Data Governance Framework version 1.0 among governance that may apply.",
+    "story_id": "sarawaktribune-open-data-governance-framework-2026-10-21",
     "logo": "sarawak-government.svg"
   },
   {
