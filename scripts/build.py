@@ -690,8 +690,18 @@ def _plain_clauses(text: str) -> str:
     return plain
 
 
-def tracker_beta_update(evidence: str, story_date: str) -> str:
+AI_GRID_BETA_UPDATE = (
+    "January is the planned start for the Tanjung Embang AI grid campus, "
+    "once the state budget is passed, with Petros as developer. "
+    "The AI grid itself is five to seven years away. "
+    "No live statewide rollout date has been announced."
+)
+
+
+def tracker_beta_update(evidence: str, story_date: str, initiative: str = "") -> str:
     """Plain beta update: no header-date repeat and no interview/report label."""
+    if initiative == "Sarawak AI Grid":
+        return AI_GRID_BETA_UPDATE
     text = _drop_leading_header_date(evidence, story_date)
     text = _strip_format_label(text)
     text = _drop_repeated_header_date(text, story_date)
@@ -700,7 +710,7 @@ def tracker_beta_update(evidence: str, story_date: str) -> str:
 
 def render_tracker_org_initiative(row: dict) -> str:
     date_label = format_tracker_date(row["date"])
-    update = tracker_beta_update(row["evidence"], row["date"])
+    update = tracker_beta_update(row["evidence"], row["date"], row["initiative"])
     search_text = esc(f"{row['initiative']} {row['agency']} {row['agency_short']}".lower())
     return f"""<div class="tv2-initiative" data-text="{search_text}">
 <button class="tv2-btn" type="button" aria-expanded="false">

@@ -829,7 +829,9 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(live.count('class="tv2-facts"'), len(initiatives))
         for row in initiatives:
             story = items[row["story_id"]]
-            update = build.tracker_beta_update(row["evidence"], story["date"])
+            update = build.tracker_beta_update(
+                row["evidence"], story["date"], row["initiative"]
+            )
             self.assertIn(f"<p>{build.esc(update)}</p>", html)
             self.assertIn(f"<p>{build.esc(row['evidence'])}</p>", live)
             if update != row["evidence"]:
@@ -898,7 +900,11 @@ class BuildTest(unittest.TestCase):
         items = {item["id"]: item for item in self.reviewed_items()}
         for row in initiatives:
             story_date = items[row["story_id"]]["date"]
-            update = build.tracker_beta_update(row["evidence"], story_date)
+            update = build.tracker_beta_update(
+                row["evidence"], story_date, row["initiative"]
+            )
+            if row["initiative"] == "Sarawak AI Grid":
+                self.assertEqual(update, build.AI_GRID_BETA_UPDATE)
             parsed = datetime.strptime(story_date, "%Y-%m-%d")
             leading = (
                 f"{parsed.day} {parsed.strftime('%b')}",

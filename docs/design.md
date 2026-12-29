@@ -293,6 +293,10 @@ repeat of the same header date is dropped when the line still reads without
 it. A different date stays only when the line needs it, such as an earlier
 claim or a later location statement, and is written as `On 21 Oct, …` rather
 than a `21 Oct:` note. Semicolon note lists are shown as short sentences.
+The Sarawak AI Grid beta line is the chosen plain update: January is the
+planned start for the Tanjung Embang campus once the state budget is passed,
+with Petros as developer; the AI grid itself is five to seven years away;
+no live statewide rollout date has been announced.
 `tracker.html` still shows the stored `evidence` text.
 Desktop layout is a single column so a multi-initiative card is not paired
 with a shorter neighbour. Agency pills still filter by organisation. Search
