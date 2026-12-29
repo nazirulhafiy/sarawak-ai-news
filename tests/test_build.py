@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -851,6 +852,43 @@ class BuildTest(unittest.TestCase):
         }
         for evidence, expected in cases.items():
             self.assertEqual(build.tracker_beta_update(evidence, "2026-10-21"), expected)
+        self.assertEqual(
+            build.tracker_beta_update(
+                "7 Nov interview: AI grid campus to start in January.",
+                "2026-11-07",
+            ),
+            "Interview: AI grid campus to start in January.",
+        )
+        self.assertEqual(
+            build.tracker_beta_update(
+                "7 November interview: Petros named developer.",
+                "2026-11-07",
+            ),
+            "Interview: Petros named developer.",
+        )
+        self.assertEqual(
+            build.tracker_beta_update(
+                "9 Nov joint development agreement; seed capital US$1 billion.",
+                "2026-12-24",
+            ),
+            "9 Nov joint development agreement; seed capital US$1 billion.",
+        )
+        initiatives = json.loads((ROOT / "data" / "initiatives.json").read_text())
+        items = {item["id"]: item for item in self.reviewed_items()}
+        for row in initiatives:
+            story_date = items[row["story_id"]]["date"]
+            update = build.tracker_beta_update(row["evidence"], story_date)
+            parsed = datetime.strptime(story_date, "%Y-%m-%d")
+            leading = (
+                f"{parsed.day} {parsed.strftime('%b')}",
+                f"{parsed.day} {parsed.strftime('%B')}",
+            )
+            folded = update.casefold()
+            for prefix in leading:
+                self.assertFalse(
+                    folded.startswith(prefix.casefold()),
+                    f"{row['initiative']} still opens with header date {prefix!r}: {update!r}",
+                )
 
     def test_summary_evidence_never_emitted_in_public_feed(self):
         """Internal audit quotes stay out of dist/items.json and PUBLIC_ITEM_FIELDS."""

@@ -570,6 +570,7 @@ TRACKER_UPDATE_PREFIX = re.compile(
     r"(?:(?P<sep>\s*:\s*|\s+[—–-]\s*)|(?P<space>\s+))",
     re.IGNORECASE,
 )
+TRACKER_UPDATE_LABEL = re.compile(r"^[A-Za-z][\w'-]*\s*:")
 
 
 def tracker_beta_update(evidence: str, story_date: str) -> str:
@@ -591,10 +592,14 @@ def tracker_beta_update(evidence: str, story_date: str) -> str:
     if not rest:
         return evidence
     if match["space"]:
-        # Without a separator, only a "<date> story <verb>" subject is a repeat.
-        if not match["noun"]:
+        # Without a separator, a matching date is a repeat when the next token
+        # is a known source noun ("21 Oct story reports …") or a labelled
+        # prefix such as "7 Nov interview: …". A date used as the sentence
+        # subject ("21 Oct is the launch date.") stays as written.
+        if match["noun"]:
+            rest = f"{match['noun']} {rest}"
+        elif not TRACKER_UPDATE_LABEL.match(rest):
             return evidence
-        rest = f"{match['noun']} {rest}"
     return rest[0].upper() + rest[1:]
 
 
