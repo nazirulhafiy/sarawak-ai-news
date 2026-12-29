@@ -571,20 +571,36 @@ TRACKER_UPDATE_PREFIX = re.compile(
     re.IGNORECASE,
 )
 TRACKER_UPDATE_LABEL = re.compile(r"^[A-Za-z][\w'-]*\s*:")
+TRACKER_FORMAT_LABEL = re.compile(
+    r"^(?:interview|report|story|article|update)\s*:\s*",
+    re.IGNORECASE,
+)
+TRACKER_REPORT_OF_REMARKS = re.compile(
+    r"^report of \d{1,2}\s+[A-Za-z]{3,9}\.?(?:\s+\d{4})?\s+remarks\s*:\s*",
+    re.IGNORECASE,
+)
+TRACKER_STORY_LEAD = re.compile(
+    r"^story (?:describes|reports)\s+",
+    re.IGNORECASE,
+)
 
 
-def tracker_beta_update(evidence: str, story_date: str) -> str:
+def _tracker_month_names(date: datetime) -> set[str]:
+    full_month = date.strftime("%B").casefold()
+    months = {full_month, full_month[:3]}
+    if full_month == "september":
+        months.add("sept")
+    return months
+
+
+def _drop_leading_header_date(evidence: str, story_date: str) -> str:
     """Drop a leading repeat of the story date shown in the Latest update header."""
     match = TRACKER_UPDATE_PREFIX.match(evidence)
     if not match:
         return evidence
     date = datetime.strptime(story_date, "%Y-%m-%d")
     month = match["month"].casefold()
-    full_month = date.strftime("%B").casefold()
-    months = {full_month, full_month[:3]}
-    if full_month == "september":
-        months.add("sept")
-    if int(match["day"]) != date.day or month not in months:
+    if int(match["day"]) != date.day or month not in _tracker_month_names(date):
         return evidence
     if match["year"] and int(match["year"]) != date.year:
         return evidence
@@ -601,6 +617,85 @@ def tracker_beta_update(evidence: str, story_date: str) -> str:
         elif not TRACKER_UPDATE_LABEL.match(rest):
             return evidence
     return rest[0].upper() + rest[1:]
+
+
+def _strip_format_label(text: str) -> str:
+    stripped = TRACKER_REPORT_OF_REMARKS.sub("", text, count=1)
+    stripped = TRACKER_FORMAT_LABEL.sub("", stripped, count=1)
+    stripped = TRACKER_STORY_LEAD.sub("", stripped, count=1)
+    stripped = stripped.strip()
+    if not stripped:
+        return text
+    return stripped[0].upper() + stripped[1:]
+
+
+def _drop_repeated_header_date(text: str, story_date: str) -> str:
+    """Drop a later repeat of the header date when the line still reads without it."""
+    date = datetime.strptime(story_date, "%Y-%m-%d")
+    months = "|".join(sorted(_tracker_month_names(date), key=len, reverse=True))
+    stamp = rf"{date.day}\s+(?:{months})\.?(?:\s+{date.year})?(?!\s+\d{{4}})"
+    # Keep a header date when it is the sentence subject ("21 Oct is the
+    # launch date."). Drop it when it is a repeated stamp.
+    pattern = re.compile(
+        rf"(?:(?<=\w)\s+|\A|(?<=\.\s)){stamp}(?!\s+(?:is|was|are|were)\b)\s*:?\s*",
+        re.IGNORECASE,
+    )
+    cleaned = pattern.sub(lambda m: " " if m.group(0)[:1].isspace() else "", text)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    cleaned = re.sub(r"\s+([,.;:])", r"\1", cleaned)
+    cleaned = cleaned.strip()
+    if not cleaned or re.fullmatch(r"[A-Za-z][\w'-]*:?", cleaned):
+        return text
+    parts = re.split(r"(?<=\.)\s+", cleaned)
+    parts = [part[0].upper() + part[1:] if part else part for part in parts]
+    return " ".join(parts)
+
+
+def _plain_clauses(text: str) -> str:
+    """Turn note-style semicolons and 'date:' stamps into short sentences."""
+    rewritten = re.sub(
+        r"(^|(?<=\.\s))(\d{1,2}\s+[A-Za-z]{3,9}\.?):\s*",
+        r"\1On \2, ",
+        text,
+    )
+    rewritten = re.sub(
+        r"(^|(?<=\.\s))(\d{1,2}\s+[A-Za-z]{3,9})(?!\s+\d{4})\s+(?!(?:is|was|are|were)\b)",
+        r"\1On \2, ",
+        rewritten,
+    )
+    if text.endswith(":") and ";" not in text:
+        return text
+    if ";" not in rewritten and rewritten == text:
+        return text
+    parts = [part.strip() for part in rewritten.split(";") if part.strip()]
+    sentences = []
+    for part in parts:
+        if not part.endswith((".", "?", "!")):
+            part += "."
+        sentences.append(part[0].upper() + part[1:])
+    plain = " ".join(sentences)
+    # Keep stored facts; only add the small words a glanceable sentence needs.
+    plain = plain.replace(
+        "On 7 Nov, January start after the budget, Petros developer, area more than 2,000 hectares.",
+        "On 7 Nov, a January start after the budget, Petros as developer, and an area of more than 2,000 hectares.",
+    )
+    plain = plain.replace(
+        "On 9 Nov, joint development agreement.",
+        "On 9 Nov, a joint development agreement.",
+    )
+    plain = plain.replace(
+        "On 24 Dec, official message places",
+        "On 24 Dec, an official message places",
+    )
+    return plain
+
+
+def tracker_beta_update(evidence: str, story_date: str) -> str:
+    """Plain beta update: no header-date repeat and no interview/report label."""
+    text = _drop_leading_header_date(evidence, story_date)
+    text = _strip_format_label(text)
+    text = _drop_repeated_header_date(text, story_date)
+    return _plain_clauses(text)
 
 
 def render_tracker_org_initiative(row: dict) -> str:

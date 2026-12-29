@@ -283,13 +283,17 @@ shows the logo + short-name pill once, then initiatives A–Z. Each initiative
 keeps its status tag, latest-update box, and its own expand control (chevron
 on the title row). Opened initiative order is the latest-update box, the
 one-line description, then Sources. The beta page omits the Agency / Latest
-story facts row (`.tv2-facts`), which stays on the live card. When `evidence`
-opens by repeating the story date already in the latest-update header
+story facts row (`.tv2-facts`), which stays on the live card. The beta Latest
+update is a short plain line. When `evidence` opens by
+repeating the story date already in the latest-update header
 (`21 Oct story: …`, `21 Oct story reports …`, or `7 Nov interview: …`), the
-beta renderer drops that date and capitalises the remaining text. A labelled
-prefix after the date, such as `interview:`, stays. Other dates, such as a
-signing date inside the sentence or a different date at the start of the
-text, stay as written.
+beta renderer drops that date. It also drops a source-format label such as
+`Interview:`, `Report of 20 Nov remarks:`, or `Story describes`. A later
+repeat of the same header date is dropped when the line still reads without
+it. A different date stays only when the line needs it, such as an earlier
+claim or a later location statement, and is written as `On 21 Oct, …` rather
+than a `21 Oct:` note. Semicolon note lists are shown as short sentences.
+`tracker.html` still shows the stored `evidence` text.
 Desktop layout is a single column so a multi-initiative card is not paired
 with a shorter neighbour. Agency pills still filter by organisation. Search
 still matches initiative, agency, and short name, and hides non-matching
