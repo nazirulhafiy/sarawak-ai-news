@@ -1,5 +1,28 @@
 [
   {
+    "id": "ukas-mbks-zhenjiang-ai-marking-2026-12-28",
+    "date": "2026-12-28",
+    "source": "UKAS",
+    "url": "https://ukas.sarawak.gov.my/web/subpage/news_view/56243",
+    "title": "MBKS Mayor explores AI in education at Zhenjiang First Foreign Language School",
+    "section": "Education",
+    "tags": [
+      "MBKS",
+      "Dato Wee Hong Seng",
+      "Zhenjiang First Foreign Language School",
+      "AI marking",
+      "education"
+    ],
+    "summary": "MBKS Mayor Dato Wee Hong Seng visited Zhenjiang First Foreign Language School, where he was impressed by the school's use of artificial intelligence to mark students' daily exercises, homework and examination papers.",
+    "summary_evidence": [
+      "Kuching South City Council (MBKS) Mayor Dato Wee Hong Seng visited Zhenjiang First Foreign Language School as part of his official visit to Zhenjiang, China",
+      "Dato Wee was particularly impressed by the school's application of Artificial Intelligence (AI) technology in the marking of students’ daily exercises, homework and examination papers."
+    ],
+    "why_it_matters": "The MBKS mayor's Zhenjiang visit records a named use of AI to mark schoolwork at a partner school already linked to Kuching South.",
+    "confidence": "medium",
+    "caveat": "Publication date verified against the visible UKAS line 28 December 2026. The page relays a Monday statement. The AI marking is at Zhenjiang First Foreign Language School; the page does not say MBKS will adopt the same system."
+  },
+  {
     "id": "malaymail-len-talif-digital-ministry-2026-12-27",
     "date": "2026-12-27",
     "source": "Malay Mail",
