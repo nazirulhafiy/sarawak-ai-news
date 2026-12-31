@@ -1,5 +1,28 @@
 [
   {
+    "id": "thesun-digital-communications-ministry-2026-12-28",
+    "date": "2026-12-28",
+    "source": "The Sun",
+    "url": "https://thesun.my/news/sarawak-creates-dedicated-ministry-to-oversee-ai-cybersecurity-and-digital-economy/",
+    "title": "Sarawak creates dedicated ministry for AI, cybersecurity and digital economy",
+    "section": "Policy",
+    "tags": [
+      "Digital and Communications Ministry",
+      "Len Talif Salleh",
+      "artificial intelligence",
+      "cybersecurity",
+      "digital economy"
+    ],
+    "summary": "Sarawak established a dedicated Digital and Communications Ministry headed by Datuk Len Talif Salleh, with responsibilities covering digitalisation, artificial intelligence, cybersecurity, data governance and information and communications technology.",
+    "summary_evidence": [
+      "with a new Digital and Communications Ministry established",
+      "Among the key changes is the establishment of a dedicated Digital and Communications Ministry headed by Datuk Len Talif Salleh, with responsibilities covering digitalisation, artificial intelligence, cybersecurity, data governance and information and communications technology."
+    ],
+    "why_it_matters": "The 28 Dec report names artificial intelligence among the duties of Sarawak’s new Digital and Communications Ministry, headed by Datuk Len Talif Salleh.",
+    "confidence": "high",
+    "caveat": "Publication date verified against The Sun byline 28 Dec 2026, 09:38 am and article:published_time 2026-12-28T09:38:02+08:00. The page reports Premier Tan Sri Abang Johari Tun Openg unveiling a new Cabinet, including a dedicated Digital and Communications Ministry headed by Datuk Len Talif Salleh with artificial intelligence among its duties. The dateline is Petaling Jaya; the press conference was at Kompleks Satria Pertiwi the previous day. A 27 Dec Malay Mail card already lists the same appointment under the Ministry of Digital and Communication; this card is a second, separate item on Nazirul’s 31 Dec 2026 instruction."
+  },
+  {
     "id": "ukas-softbank-sama-jaya-christmas-2026-12-24",
     "date": "2026-12-24",
     "source": "UKAS",
