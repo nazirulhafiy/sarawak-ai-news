@@ -24,6 +24,7 @@ class AllowedSourcesFile(unittest.TestCase):
         self.assertEqual(payload, sorted(payload, key=str.casefold))
         self.assertEqual(len(payload), len(set(payload)))
         self.assertTrue(all(isinstance(name, str) and name.strip() == name for name in payload))
+        self.assertIn("The Sun", payload)
 
     def test_published_sources_are_allowed(self):
         allowed = L.load_allowed_sources()

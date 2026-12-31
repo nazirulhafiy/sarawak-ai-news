@@ -185,6 +185,10 @@ separate from discovery page titles in `data/sources.json`. Add a name to the
 allowlist before publishing from a new outlet. `scripts/validate.py` enforces
 the rule in local checks and CI.
 
+On 31 Dec 2026, The Sun (`thesun.my`, English) was added to the allowlist.
+The card attribution name is `The Sun`. Discovery watch pages in
+`data/sources.json` were not changed in that update.
+
 `data/sources.json` currently watches a mix of media, institutional, government,
 university, search, and focused topic pages, including SDEC, The Borneo Post,
 DayakDaily, Sarawak Tribune, The Edge Malaysia, UKAS, SMA, SAINS, Swinburne
