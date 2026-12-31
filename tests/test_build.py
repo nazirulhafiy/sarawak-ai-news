@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -828,7 +829,9 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(live.count('class="tv2-facts"'), len(initiatives))
         for row in initiatives:
             story = items[row["story_id"]]
-            update = build.tracker_beta_update(row["evidence"], story["date"])
+            update = build.tracker_beta_update(
+                row["evidence"], story["date"], row["initiative"]
+            )
             self.assertIn(f"<p>{build.esc(update)}</p>", html)
             self.assertIn(f"<p>{build.esc(row['evidence'])}</p>", live)
             if update != row["evidence"]:
@@ -841,16 +844,82 @@ class BuildTest(unittest.TestCase):
             ),
             "21 October 2026: no final text yet.": "No final text yet.",
             "21 Oct story reports intended access by 2027.": (
-                "Story reports intended access by 2027."
+                "Intended access by 2027."
             ),
-            "MoU signed 21 Oct; no budget stated.": "MoU signed 21 Oct; no budget stated.",
-            "20 Oct story: an earlier report.": "20 Oct story: an earlier report.",
+            "MoU signed 21 Oct; no budget stated.": "MoU signed. No budget stated.",
+            "20 Oct story: an earlier report.": "On 20 Oct, story: an earlier report.",
             "21 Oct 2025 story: last year's report.": "21 Oct 2025 story: last year's report.",
             "21 Oct is the launch date.": "21 Oct is the launch date.",
             "21 Oct story:": "21 Oct story:",
         }
         for evidence, expected in cases.items():
             self.assertEqual(build.tracker_beta_update(evidence, "2026-10-21"), expected)
+        self.assertEqual(
+            build.tracker_beta_update(
+                "7 Nov interview: AI grid campus to start in January.",
+                "2026-11-07",
+            ),
+            "AI grid campus to start in January.",
+        )
+        self.assertEqual(
+            build.tracker_beta_update(
+                "7 November interview: Petros named developer.",
+                "2026-11-07",
+            ),
+            "Petros named developer.",
+        )
+        self.assertEqual(
+            build.tracker_beta_update(
+                "9 Nov joint development agreement; seed capital US$1 billion.",
+                "2026-12-24",
+            ),
+            "On 9 Nov, a joint development agreement. Seed capital US$1 billion.",
+        )
+        self.assertEqual(
+            build.tracker_beta_update(
+                "Memorandum of collaboration exchanged 24 Sep; no funding or delivery timetable.",
+                "2026-09-24",
+            ),
+            "Memorandum of collaboration exchanged. No funding or delivery timetable.",
+        )
+        self.assertEqual(
+            build.tracker_beta_update(
+                "Story describes an announced direction, not an operating hub; no launch date.",
+                "2026-08-23",
+            ),
+            "An announced direction, not an operating hub. No launch date.",
+        )
+        self.assertEqual(
+            build.tracker_beta_update(
+                "21 Nov report of 20 Nov remarks: SoftBank's proposed AI campus.",
+                "2026-11-21",
+            ),
+            "SoftBank's proposed AI campus.",
+        )
+        initiatives = json.loads((ROOT / "data" / "initiatives.json").read_text())
+        items = {item["id"]: item for item in self.reviewed_items()}
+        for row in initiatives:
+            story_date = items[row["story_id"]]["date"]
+            update = build.tracker_beta_update(
+                row["evidence"], story_date, row["initiative"]
+            )
+            if row["initiative"] == "Sarawak AI Grid":
+                self.assertEqual(update, build.AI_GRID_BETA_UPDATE)
+            parsed = datetime.strptime(story_date, "%Y-%m-%d")
+            leading = (
+                f"{parsed.day} {parsed.strftime('%b')}",
+                f"{parsed.day} {parsed.strftime('%B')}",
+            )
+            folded = update.casefold()
+            for prefix in leading:
+                self.assertFalse(
+                    folded.startswith(prefix.casefold()),
+                    f"{row['initiative']} still opens with header date {prefix!r}: {update!r}",
+                )
+            self.assertFalse(
+                folded.startswith(("interview:", "report:", "story describes", "report of ")),
+                f"{row['initiative']} still uses a source-format label: {update!r}",
+            )
 
     def test_summary_evidence_never_emitted_in_public_feed(self):
         """Internal audit quotes stay out of dist/items.json and PUBLIC_ITEM_FIELDS."""
